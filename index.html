@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator-Tip</title>
+</head>
+<body>
+    
+    <div class="main-box">
+        <h1>Tip-Calculator</h1>
+
+        <label>Bill</label>
+        <input type="text" id="bill">
+
+        <label>Tip</label>
+        <input type="text" id="tip">
+
+        <label>People</label>
+        <input type="text" id="people">
+
+        <button onclick="calculatortip()">Calculator</button>
+     
+        <h2>Result-</h2>
+        <p id="tipPeople"></p>
+        <p id="totalPeople"></p>
+    </div>
+
+    <style>
+    body {
+       font-family: Arial, sans-serif;
+       text-align: center;
+       background: linear-gradient(135deg, #96e6a1); /* soft mint gradient */
+    }
+
+    .main-box {
+       background-color: white;
+       width: 450px;
+       padding: 30px;
+       border-radius: 12px;
+       box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+       margin: 60px auto;
+    }
+
+    h1 {
+       color: #0f766e;   /* dark teal */
+    }
+
+    label {
+       display: block;
+       margin-top: 15px;
+       font-weight: bold;
+       color: #065f46;   /* deep green */
+    }
+
+    input {
+       display: block;
+       width: 250px;
+       margin: 10px auto;
+       padding: 8px;
+       border-radius: 6px;
+       border: 1px solid #34d399;   /* mint border */
+    }
+
+    input:focus {
+       border-color: #059669;   /* darker green */
+       outline: none;
+    }
+
+    button {
+       display: block;
+       margin: 15px auto;
+       width: 160px;
+       padding: 10px;
+       background-color: #10b981;  /* emerald green */
+       color: white;
+       border: none;
+       border-radius: 6px;
+       cursor: pointer;
+    }
+
+    button:hover {
+       background-color: #047857;  /* darker emerald */
+    }
+
+    h2 {
+       color: #0f766e;
+       margin-top: 20px;
+    }
+
+    p {
+       font-weight: bold;
+       color: #065f46;
+    }    
+    </style>
+
+
+    <script>
+        function calculatortip() {
+
+        let billAmount = Number(document.getElementById("bill").value);
+        let tipPercentage = Number(document.getElementById("tip").value);
+        let people = Number(document.getElementById("people").value);
+
+        let totalTip = (billAmount * tipPercentage) / 100;
+        let tipPeople = totalTip / people;
+        let totalPeople = (billAmount + totalTip) / people;
+
+        document.getElementById("tipPeople").innerText =
+        "Tip per person: ₹" + tipPeople.toFixed(2);
+
+        document.getElementById("totalPeople").innerText =
+        "Total per person: ₹" + totalPeople.toFixed(2);
+    }
+
+    </script>
+
+</body>
+</html>
